@@ -1,0 +1,32 @@
+{
+  "generatedAt": "2026-12-12T19:19:08.042Z",
+  "rpc": "https://soroban-testnet.stellar.org",
+  "latestLedger": 6215899,
+  "pagesScanned": 1,
+  "merchants": [
+    {
+      "contractId": "CDBYJXSY6YEJLCIOW7Z43EHGPZL6TEU2NIBQ3A254UNMV33PELDPO4DG",
+      "label": "Orbit Meter (testnet)"
+    },
+    {
+      "contractId": "CASGGFKEN56Q2IV2QRDKDI4IUVLLDDQZJEOSMVIQWOM4IU6FSI57ECP3",
+      "label": "Chart Shop (testnet)"
+    },
+    {
+      "contractId": "CBTI2CBP2O4RJMXMOXNI63SQF2SBZUMGYB65QUMCQNZR7U7WS5MOQWB5",
+      "label": "SIMSUE Labs (quote book v3)"
+    }
+  ],
+  "network": {
+    "generatedAt": "2026-12-12T19:19:08.042Z",
+    "merchants": [],
+    "totals": {
+      "merchants": 0,
+      "calls": 0,
+      "distinctPayers": 0,
+      "byAsset": {},
+      "resources": 0
+    }
+  },
+  "records": []
+}

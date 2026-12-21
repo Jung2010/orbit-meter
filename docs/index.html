@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Meter — GAJD5UCZ6ECZHOHIDRLU47OMROKV6BHLZK7VNNIQRYLW764D6AGLLO5P</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: #0b1020; color: #e8ecf7; }
+  main { max-width: 980px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #8ea0c9; margin: 0 0 24px; font-size: 13px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(150px,1fr)); gap: 12px; margin-bottom: 28px; }
+  .card { background: #141b33; border: 1px solid #23305a; border-radius: 12px; padding: 14px 16px; }
+  .card .k { color: #8ea0c9; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .card .v { font-size: 24px; font-weight: 600; margin-top: 4px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; color: #b9c8ea; text-transform: uppercase; letter-spacing: .06em; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #1e2745; }
+  th { color: #8ea0c9; font-weight: 500; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  a { color: #7cc2ff; text-decoration: none; }
+  footer { margin-top: 40px; color: #6d7ea6; font-size: 12px; }
+  .empty { color: #6d7ea6; padding: 12px 0; }
+  .checks { margin: 0; padding-left: 20px; color: #c9d4ee; max-width: 78ch; }
+  .checks li { margin: 7px 0; line-height: 1.5; }
+  .checks b { color: #eaf0ff; }
+</style></head>
+<body><main>
+  <h1>Orbit Meter</h1>
+  <p class="sub" style="background:#1c2747;border:1px solid #2b3a68;border-radius:8px;padding:8px 12px;color:#c7d4f2">
+    Static snapshot of a <strong>real Stellar testnet run</strong>: the numbers below were computed from
+    <span class="mono">receipts.jsonl</span>, and <span class="mono">npm run audit</span> re-checked every row
+    against Horizon. Run <span class="mono">npm run demo</span> to make your own.
+  </p>
+  <p class="sub">Pay-per-call data, settled on Stellar · merchant <span class="mono">GAJD5UCZ6ECZHOHIDRLU47OMROKV6BHLZK7VNNIQRYLW764D6AGLLO5P</span> · Stellar testnet · generated 2026-12-10T19:52:35.202Z</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Paid calls</div><div class="v">27</div></div>
+    <div class="card"><div class="k">Revenue (USD)</div><div class="v">$4.35</div></div>
+    <div class="card"><div class="k">Unique payers</div><div class="v">1</div></div>
+    <div class="card"><div class="k">Assets accepted</div><div class="v">2</div></div>
+  </div>
+
+  <h2>Calls per hour (last 12)</h2>
+  <p class="sub">Busiest hour in this window: 9 calls.</p>
+  <svg viewBox="0 0 320 48" width="100%" height="48" role="img" aria-label="calls per hour">
+    <polyline fill="none" stroke="#7cc2ff" stroke-width="2" points="0.0,46.0 29.1,46.0 58.2,46.0 87.3,46.0 116.4,46.0 145.5,46.0 174.5,46.0 203.6,46.0 232.7,2.0 261.8,16.7 290.9,16.7 320.0,16.7" />
+  </svg>
+
+  <h2>By asset</h2>
+  <table><tr><th>Asset</th><th>Calls</th><th>Amount</th><th>USD</th></tr><tr><td>XLM</td><td>13</td>
+        <td>10.9295416</td><td>$1.3000</td></tr><tr><td>TUSDC</td><td>14</td>
+        <td>3.0500000</td><td>$3.0500</td></tr></table>
+
+  <h2>By resource</h2>
+  <table><tr><th>Resource</th><th>Calls</th><th>USD</th></tr><tr><td class="mono">/v1/market/BTC</td><td>16</td><td>$1.6000</td></tr><tr><td class="mono">/v1/deep/BTC</td><td>11</td><td>$2.7500</td></tr></table>
+
+  <h2>How a receipt is checked</h2>
+  <ol class="checks">
+    <li><b>The payment carries a quote.</b> The 402 hands out a 28-byte memo and a price in the asset the buyer holds; the payment's text memo must be a quote this merchant issued for this resource, and it must be unspent.</li>
+    <li><b>The price was committed first.</b> With the v3 receipt book the price is written to Stellar <i>before</i> the 402 is sent (<span class="mono">open_quote</span>); the payment has to match that entry exactly, and settling it (<span class="mono">settle_quote</span>) books the call and burns the quote, so one price cannot pay twice.</li>
+    <li><b>The chain is asked, not the log.</b> The verifier reads the transaction and its operations from Horizon: the amount is at least the quoted price, the asset code <i>and issuer</i> are pinned, and the payment has two ledgers of finality behind it.</li>
+    <li><b>Anyone can re-run it.</b> <span class="mono">npm run audit</span> re-reads every row below from Horizon; <span class="mono">npm run network</span> rebuilds the tracker from contract events; <span class="mono">npm run quote:anchor</span> shows the committed price being enforced.</li>
+  </ol>
+
+  <h2>Latest receipts</h2>
+  <table><tr><th>Time (UTC)</th><th>Resource</th><th>Paid</th><th>Transaction</th><th>Committed price</th><th>Payer</th><th>Ledger</th></tr><tr>
+        <td class="mono">2026-12-10 19:52:23</td>
+        <td>/v1/market/BTC</td>
+        <td>0.1000000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/1b4914934f966c65fe7ed8c14d1af8358a85eb9df949ee33ce4ce6f80ecf01ba" rel="noreferrer">1b491493…01ba</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6181737</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 19:52:03</td>
+        <td>/v1/market/BTC</td>
+        <td>0.1000000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/5e31c3e0de14621cc10115c4d7e6d18bb4221e9d7d08f13d55b8fc40d2ffea1e" rel="noreferrer">5e31c3e0…ea1e</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6181733</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 19:37:17</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/6a3b3f428ba9356a5c6909052381cca106d2e9b2cfb8eda1fe97478b31e5c641" rel="noreferrer">6a3b3f42…c641</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/b03fc634cea4c5c7a8fec245a8d70f9f485d170a1f1a2b1f983ce8c32fa2ee1a" rel="noreferrer" title="the price committed before the payment">6e9965be3a38194b_tusdc</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6181553</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 19:36:32</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8395286 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/396dbd19b29a77fcfd4601b69da0aa3fb4a3c4642da7b34fcbc936485eb406f6" rel="noreferrer">396dbd19…06f6</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/d431a33f6c83beaaf1cf5be0f43d272bdba18720e5c5ab6037ebbac4ae02a5cd" rel="noreferrer" title="the price committed before the payment">6f449c08a95cee6f_native</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6181544</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 19:23:31</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/ccfeccdc00dfd8b187a6a4e6c427b7307ae4b01eec123db5ade5d4039159c765" rel="noreferrer">ccfeccdc…c765</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/0accf275edc721abe25af54b0e8bbc91d57b0450370940649b0212b4ac498d8b" rel="noreferrer" title="the price committed before the payment">cf6a585046d5781f_tusdc</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6181388</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 19:22:46</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8419848 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/476f6270bc2e42e653f4c79e17fda46e0b06904fedd5b9a4dfd825e153995fab" rel="noreferrer">476f6270…5fab</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/dfd9fc24f84584e22dc1e49d1cb5c27f7233d3feedd835f38ff610a1a73eac56" rel="noreferrer" title="the price committed before the payment">cf5961ddcd06513b_native</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6181379</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 18:50:16</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/5526f40cd3fa02e3e790be3c9996d4f5bb922fa61752a7370fc348c707d43ac1" rel="noreferrer">5526f40c…3ac1</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/54b217c9156864575c77bf5c13e166250547e865ec7464062f9794e9a4a87a99" rel="noreferrer" title="the price committed before the payment">f7985ed883a29125_tusdc</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180989</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 18:49:31</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8389262 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/031463fba5060af45931d1aab4f5ad06420113b140df9dc2c4606529b72288e3" rel="noreferrer">031463fb…88e3</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/73766fe1d3bd2f4ced845ccf368fe3e71b04387882f70b7434daba2df50be2f3" rel="noreferrer" title="the price committed before the payment">28fe220da891af24_native</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180980</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 18:48:01</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/1515f98712281957bd237e46cf06f172af55a7c987ce9592f3c40438b9a7efb0" rel="noreferrer">1515f987…efb0</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/bf0905cd53ae68c7f694bef7a44f27bcc6d4050002da4d2b207c4c65c1101516" rel="noreferrer" title="the price committed before the payment">97ac457dbf58a1af_tusdc</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180962</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 18:47:16</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8389262 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/f05fcea2f8283040e5614aefc164aeaf54db35a8d3bc2d685981bb9ca6d14be6" rel="noreferrer">f05fcea2…4be6</a></td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/98d5cf12cca1523a59be160cc62074f589872ddff204e06271273405aa9f0846" rel="noreferrer" title="the price committed before the payment">7068b756a294e4ae_native</a></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180953</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 18:45:35</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8388198 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/9f9bffbe9d89904455525e312d2c80ccd29325bfc6e8e610a9cfcc8c5b4edc58" rel="noreferrer">9f9bffbe…dc58</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180934</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 18:44:15</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8388198 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/70b43d8c8d8f10dbe796f8e7e50539fb8b651b6a5f5e77d4174c668a0069b8dd" rel="noreferrer">70b43d8c…b8dd</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180918</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 17:54:08</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/9da4fd5cb3d5eac6123713f97ad37d24e5211c837446b083fc2e80c48a51f016" rel="noreferrer">9da4fd5c…f016</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180318</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 17:53:58</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8401153 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/ffe99c3689c7b26cd415c95dc0e200fa062b1af725cf739dfbc479cd38496b60" rel="noreferrer">ffe99c36…6b60</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180316</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 17:46:48</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/4e8432ff4efd711767b858160a9e29f5543905c8705865794e336e0b0f4cbbe7" rel="noreferrer">4e8432ff…bbe7</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180230</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 17:46:38</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8396043 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/2f244f794582b8c983ea22ad19e550f3ebed5225b0b71035250a2f9ca35e576d" rel="noreferrer">2f244f79…576d</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180228</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 17:46:03</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/3fe2de0bcbc2deb16da822adc929bb0d4bd4369273c167c08eb6262524849835" rel="noreferrer">3fe2de0b…9835</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180221</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 17:45:53</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8396043 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/88f875e5582dc6243b576b897c04349f8af164f45c0ee3fb25583a29c47b9a7d" rel="noreferrer">88f875e5…9a7d</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6180219</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 16:55:28</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/301135ffb4f8761e4d3fdfd4c920566c1f047f9cddd1f71166c6982f67eec4a6" rel="noreferrer">301135ff…c4a6</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6179614</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 16:55:18</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8400202 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/cb49c9622b9991e97cc5cc72825fcfec1e72b77bb5b7c163943a16e1a3c60ab5" rel="noreferrer">cb49c962…0ab5</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6179612</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 16:28:53</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/0ab7fd9085c98de18fc29fa9a5e1557bf2d704c05cdf9b710cfd3158a1657e8a" rel="noreferrer">0ab7fd90…7e8a</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6179295</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 16:28:43</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8408851 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/a81f6571077a86a495ddda107d643ed224eb4cd21b44ee7cca9e5389b6572146" rel="noreferrer">a81f6571…2146</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6179293</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 16:12:23</td>
+        <td>/v1/deep/BTC</td>
+        <td>0.2500000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/fb6c252a49fcc8ac26b20c00a362a0c4e3b2519ff2b9f52a490e8b7461851ea4" rel="noreferrer">fb6c252a…1ea4</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6179097</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 16:12:13</td>
+        <td>/v1/market/BTC</td>
+        <td>0.8469387 XLM</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/5fb0010bdcca4b589bfbec22e0a02007858ad8fc7b39083d2404aa6aa67bf84a" rel="noreferrer">5fb0010b…f84a</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6179095</td>
+      </tr><tr>
+        <td class="mono">2026-12-10 16:04:48</td>
+        <td>/v1/market/BTC</td>
+        <td>0.1000000 TUSDC</td>
+        <td class="mono"><a href="https://stellar.expert/explorer/testnet/tx/f7dc8e04fbb8a42e047ced8e3f07b1588755a5f779b8d253f2377f3d27ddf629" rel="noreferrer">f7dc8e04…f629</a></td>
+        <td class="mono"><span title="price lived in the meter's memory (receipts before v3)">—</span></td>
+        <td class="mono">GDDQ5H6W…DCET</td>
+        <td>6179006</td>
+      </tr></table>
+
+  <footer>Every row is a Stellar payment. Re-check them independently with <span class="mono">npm run audit</span>
+  · the whole network (every merchant's receipts, from chain events) is at <a href="network.html">network.html</a>
+  (it re-reads each transaction from Horizon). Log: <span class="mono">2026-12-10T16:01:58.598Z</span> → <span class="mono">2026-12-10T19:52:23.642Z</span>.</footer>
+</main></body></html>

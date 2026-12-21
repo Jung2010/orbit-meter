@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orbit Meter — network</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: #0b1020; color: #e8ecf7; }
+  main { max-width: 1020px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: #8ea0c9; margin: 0 0 24px; font-size: 13px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(160px,1fr)); gap: 12px; margin-bottom: 28px; }
+  .card { background: #141b33; border: 1px solid #23305a; border-radius: 12px; padding: 14px 16px; }
+  .card .k { color: #8ea0c9; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .card .v { font-size: 22px; font-weight: 600; margin-top: 4px; }
+  h2 { font-size: 15px; margin: 28px 0 8px; color: #b9c8ea; text-transform: uppercase; letter-spacing: .06em; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #1e2745; vertical-align: top; }
+  th { color: #8ea0c9; font-weight: 500; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  a { color: #7cc2ff; text-decoration: none; }
+  .bar-row { display: grid; grid-template-columns: 200px 1fr 48px; gap: 10px; align-items: center; margin: 6px 0; }
+  .bar-name { color: #b9c8ea; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bar-track { background: #141b33; border: 1px solid #23305a; border-radius: 6px; height: 14px; overflow: hidden; }
+  .bar-fill { background: linear-gradient(90deg,#2f6df6,#7cc2ff); height: 100%; }
+  .bar-value { text-align: right; color: #8ea0c9; }
+  footer { margin-top: 40px; color: #6d7ea6; font-size: 12px; }
+  .empty { color: #6d7ea6; padding: 12px 0; }
+</style></head>
+<body><main>
+  <h1>Orbit Meter — network</h1>
+  <p class="sub">Pay-per-call receipts recorded on Soroban, indexed from Soroban contract events · generated 2026-12-12T19:19:08.042Z</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Merchants</div><div class="v">0</div></div>
+    <div class="card"><div class="k">Paid calls</div><div class="v">0</div></div>
+    <div class="card"><div class="k">Distinct payers</div><div class="v">0</div></div>
+    
+  </div>
+
+  <h2>Committed prices <span class="sub">(contract v3)</span></h2>
+  <p class="sub">A v3 book writes the price before its 402 goes out, then settles the call against it.
+  Committed <strong>98</strong> · settled <strong>9</strong>
+  · offered and not paid <strong>89</strong> (expired or simply unused
+  — 9% of challenges were paid). A merchant on the older
+  contract contributes nothing here — the absence is the old contract, not a missing sale.</p>
+  <table>
+    <tr><th>Merchant</th><th>Committed</th><th>Settled</th><th>Unpaid</th><th>Ledgers</th></tr>
+    <tr>
+        <td><strong>SIMSUE Labs (quote book v3)</strong><br><a class="mono" href="https://stellar.expert/explorer/testnet/contract/CBTI2CBP2O4RJMXMOXNI63SQF2SBZUMGYB65QUMCQNZR7U7WS5MOQWB5" rel="noreferrer">CBTI2CBP2O…QWB5</a></td>
+        <td>98</td><td>9</td><td>89</td>
+        <td class="mono">6180874–6181567</td>
+      </tr>
+  </table>
+
+  <h2>Calls by merchant</h2>
+  <p class="empty">No receipts indexed yet.</p>
+
+  <h2>Merchants</h2>
+  <p class="empty">No receipts indexed yet.</p>
+
+  <h2>Resources</h2>
+  <p class="empty">No receipts indexed yet.</p>
+
+  <footer>Every number on this page is decoded from an <span class="mono">orbit</span>/<span class="mono">receipt</span>
+  contract event — no merchant's database is read. Rebuild it yourself with <span class="mono">npm run network</span>;
+  the raw index it wrote is in <span class="mono">data/network.json</span>.</footer>
+</main></body></html>
