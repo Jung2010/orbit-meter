@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T19:19:08.042Z",
+  "generatedAt": "2026-12-21T15:14:50.689Z",
   "rpc": "https://soroban-testnet.stellar.org",
-  "latestLedger": 6215899,
+  "latestLedger": 6368486,
   "pagesScanned": 1,
   "merchants": [
     {
@@ -18,7 +18,7 @@
     }
   ],
   "network": {
-    "generatedAt": "2026-12-12T19:19:08.042Z",
+    "generatedAt": "2026-12-21T15:14:50.689Z",
     "merchants": [],
     "totals": {
       "merchants": 0,
@@ -26,6 +26,14 @@
       "distinctPayers": 0,
       "byAsset": {},
       "resources": 0
+    }
+  },
+  "quotes": {
+    "merchants": [],
+    "totals": {
+      "committed": 0,
+      "settled": 0,
+      "unpaid": 0
     }
   },
   "records": []
