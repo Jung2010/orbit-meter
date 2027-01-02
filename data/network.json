@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2027-01-02T06:08:20.693Z",
+  "generatedAt": "2027-01-02T13:40:33.525Z",
   "rpc": "https://soroban-testnet.stellar.org",
-  "latestLedger": 6569287,
+  "latestLedger": 6574713,
   "pagesScanned": 1,
   "merchants": [
     {
@@ -18,7 +18,7 @@
     }
   ],
   "network": {
-    "generatedAt": "2027-01-02T06:08:20.693Z",
+    "generatedAt": "2027-01-02T13:40:33.525Z",
     "merchants": [],
     "totals": {
       "merchants": 0,
